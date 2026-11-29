@@ -5,6 +5,8 @@
  * Unites : efforts en kN, longueurs en mm, contraintes en MPa.
  */
 
+import { nu1 } from 'beton-ec2';
+
 const GAMMA_C_PAR_DEFAUT = 1.5;
 
 /**
@@ -64,7 +66,7 @@ export function resistanceMaximale(
     throw new Error('Le coefficient k de v_Rd,max doit être un nombre strictement positif (-).');
   }
 
-  const nu = 0.6 * (1 - f_ck / 250);
+  const nu = nu1(f_ck);
   const f_cd = (alpha_cc * f_ck) / gamma_c;
   return k * nu * f_cd;
 }

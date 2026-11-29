@@ -8,6 +8,8 @@
  * Unites : longueurs en mm, contraintes en MPa.
  */
 
+import { coefficientCRdc, coefficientEchelle, contrainteMinimale as vMinCommun } from 'beton-ec2';
+
 /** Coefficient partiel du beton, valeur recommandee en situation durable. */
 const GAMMA_C_PAR_DEFAUT = 1.5;
 
@@ -49,7 +51,7 @@ export function coefficientHauteur(d: number): number {
   if (!Number.isFinite(d) || d <= 0) {
     throw new Error('La hauteur utile d doit être un nombre strictement positif (mm).');
   }
-  return Math.min(2, 1 + Math.sqrt(200 / d));
+  return coefficientEchelle(d);
 }
 
 /**
@@ -76,7 +78,7 @@ export function contrainteMinimale(k: number, f_ck: number): number {
   if (!Number.isFinite(f_ck) || f_ck <= 0) {
     throw new Error('f_ck doit être un nombre strictement positif (MPa).');
   }
-  return 0.035 * Math.pow(k, 1.5) * Math.sqrt(f_ck);
+  return vMinCommun(k, f_ck);
 }
 
 /** Resistance au poinconnement sans armatures `v_Rd,c` (MPa), eq. (6.47). */
@@ -98,7 +100,7 @@ export function resistanceSansArmatures(donnees: DonneesResistanceSansArmatures)
 
   const k = coefficientHauteur(d);
   const rho_l = tauxArmatureLongitudinal(rho_ly, rho_lz);
-  const C_Rd_c = 0.18 / gamma_c;
+  const C_Rd_c = coefficientCRdc(gamma_c);
 
   const termePrincipal = C_Rd_c * k * Math.cbrt(100 * rho_l * f_ck);
   const plancher = contrainteMinimale(k, f_ck);
