@@ -32,6 +32,7 @@ import {
   blocsDeResultat,
   type EtatExportable,
 } from './sorties';
+import { TYPE_XLSX, classeurDuCalcul, fichierExcel } from './excel';
 import { noteDuCalcul } from './note';
 import { ouvrirOuTelecharger, telecharger } from './storage';
 import { textes } from './textes';
@@ -253,6 +254,17 @@ function exporterResultats(sortie: EtatExportable): void {
   );
 }
 
+function exporterExcel(sortie: EtatExportable): void {
+  const classeur = classeurDuCalcul(sortie, {
+    titre: exige<HTMLElement>('header h1').textContent ?? 'poinconnement',
+    projet: champProjet.value,
+    element: champElement.value,
+    date: dateDuJour(),
+  });
+  const f = fichierExcel(classeur, sortie.modele.position);
+  telecharger(f.nom, f.octets, TYPE_XLSX);
+}
+
 function exporterNote(sortie: EtatExportable, pdf = false): void {
   // Valeurs courantes des champs, pas celles du stockage : ce que l'on voit
   // est ce que la note portera.
@@ -285,6 +297,7 @@ document.addEventListener('click', (evenement) => {
   }
   if (action === 'exporter-positions') exporterDessin(derniereSortie, 'positions');
   else if (action === 'exporter-perimetres') exporterDessin(derniereSortie, 'perimetres');
+  else if (action === 'exporter-excel') exporterExcel(derniereSortie);
   else if (action === 'exporter-resultats') exporterResultats(derniereSortie);
   else if (action === 'exporter-note' || action === 'exporter-note-pdf') exporterNote(derniereSortie, action === 'exporter-note-pdf');
 });

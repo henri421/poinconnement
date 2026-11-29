@@ -42,3 +42,5 @@ export {
   type ResultatPoinconnement,
   type Verdict,
 } from './punching/verify-punching';
+
+export { classeurPoinconnement } from './formules';
