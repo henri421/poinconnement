@@ -41,40 +41,40 @@
         <form id="formulaire" autocomplete="off">
           <fieldset>
             <legend>Dalle</legend>
-            <label><span>d<sub>y</sub> (mm)</span>
+            <label><span data-aide="d_y">d<sub>y</sub> (mm)</span>
               <input type="text" inputmode="decimal" data-champ="d_y" />
             </label>
-            <label><span>d<sub>z</sub> (mm)</span>
+            <label><span data-aide="d_z">d<sub>z</sub> (mm)</span>
               <input type="text" inputmode="decimal" data-champ="d_z" />
             </label>
-            <label><span>f<sub>ck</sub> (MPa)</span>
+            <label><span data-aide="f_ck">f<sub>ck</sub> (MPa)</span>
               <input type="text" inputmode="decimal" data-champ="f_ck" />
             </label>
-            <label><span>Armatures tendues</span>
+            <label><span data-aide="saisie_aciers">Armatures tendues</span>
               <select data-champ="saisie_aciers">
                 <option value="taux">taux ρl</option>
                 <option value="barres">barres et espacement</option>
               </select>
             </label>
             <div class="groupe" data-groupe="aciers-taux">
-            <label><span>&rho;<sub>ly</sub> (-)</span>
+            <label><span data-aide="rho_ly">&rho;<sub>ly</sub> (-)</span>
               <input type="text" inputmode="decimal" data-champ="rho_ly" />
             </label>
-            <label><span>&rho;<sub>lz</sub> (-)</span>
+            <label><span data-aide="rho_lz">&rho;<sub>lz</sub> (-)</span>
               <input type="text" inputmode="decimal" data-champ="rho_lz" />
             </label>
             </div>
             <div class="groupe" data-groupe="aciers-barres">
-              <label><span>&phi;<sub>y</sub> (mm), barres de la direction y</span>
+              <label><span data-aide="phi_y">&phi;<sub>y</sub> (mm), barres de la direction y</span>
                 <input type="text" inputmode="decimal" data-champ="phi_y" />
               </label>
-              <label><span>s<sub>y</sub> (mm), espacement</span>
+              <label><span data-aide="s_y">s<sub>y</sub> (mm), espacement</span>
                 <input type="text" inputmode="decimal" data-champ="s_y" />
               </label>
-              <label><span>&phi;<sub>z</sub> (mm), barres de la direction z</span>
+              <label><span data-aide="phi_z">&phi;<sub>z</sub> (mm), barres de la direction z</span>
                 <input type="text" inputmode="decimal" data-champ="phi_z" />
               </label>
-              <label><span>s<sub>z</sub> (mm), espacement</span>
+              <label><span data-aide="s_z">s<sub>z</sub> (mm), espacement</span>
                 <input type="text" inputmode="decimal" data-champ="s_z" />
               </label>
               <p class="legende" data-role="rho-calcule"></p>
@@ -83,13 +83,13 @@
 
           <fieldset>
             <legend>Poteau</legend>
-            <label><span>Forme</span>
+            <label><span data-aide="forme">Forme</span>
               <select data-champ="forme">
                 <option value="rectangulaire">rectangulaire</option>
                 <option value="circulaire">circulaire</option>
               </select>
             </label>
-            <label><span>Position</span>
+            <label><span data-aide="position">Position</span>
               <select data-champ="position">
                 <option value="interieur">intérieur (&beta; = 1,15)</option>
                 <option value="rive">rive (&beta; = 1,4)</option>
@@ -97,15 +97,15 @@
               </select>
             </label>
             <div class="groupe" data-groupe="rectangulaire">
-              <label><span>c<sub>1</sub> (mm), perpendiculaire au bord libre</span>
+              <label><span data-aide="c1">c<sub>1</sub> (mm), perpendiculaire au bord libre</span>
                 <input type="text" inputmode="decimal" data-champ="c1" />
               </label>
-              <label><span>c<sub>2</sub> (mm), parallèle au bord libre</span>
+              <label><span data-aide="c2">c<sub>2</sub> (mm), parallèle au bord libre</span>
                 <input type="text" inputmode="decimal" data-champ="c2" />
               </label>
             </div>
             <div class="groupe" data-groupe="circulaire">
-              <label><span>D (mm)</span>
+              <label><span data-aide="D">D (mm)</span>
                 <input type="text" inputmode="decimal" data-champ="D" />
               </label>
             </div>
@@ -113,15 +113,15 @@
 
           <fieldset>
             <legend>Effort</legend>
-            <label><span>V<sub>Ed</sub> (kN)</span>
+            <label><span data-aide="V_Ed">V<sub>Ed</sub> (kN)</span>
               <input type="text" inputmode="decimal" data-champ="V_Ed" />
             </label>
             <label class="case">
               <input type="checkbox" data-champ="beta_impose" />
-              <span>imposer &beta; plutôt que la valeur simplifiée du §6.4.3(6)</span>
+              <span data-aide="beta_impose">imposer &beta; plutôt que la valeur simplifiée du §6.4.3(6)</span>
             </label>
             <div class="groupe" data-groupe="beta">
-              <label><span>&beta; (-)</span>
+              <label><span data-aide="beta">&beta; (-)</span>
                 <input type="text" inputmode="decimal" data-champ="beta" />
               </label>
             </div>
@@ -131,16 +131,16 @@
             <legend>Armatures de poinçonnement envisagées</legend>
             <label class="case">
               <input type="checkbox" data-champ="armatures" />
-              <span>déduire l'aire par cours qui satisfait l'eq. (6.52)</span>
+              <span data-aide="armatures">déduire l'aire par cours qui satisfait l'eq. (6.52)</span>
             </label>
             <div class="groupe" data-groupe="armatures">
-              <label><span>s<sub>r</sub> (mm), espacement radial</span>
+              <label><span data-aide="s_r">s<sub>r</sub> (mm), espacement radial</span>
                 <input type="text" inputmode="decimal" data-champ="s_r" />
               </label>
-              <label><span>f<sub>ywd</sub> (MPa)</span>
+              <label><span data-aide="f_ywd">f<sub>ywd</sub> (MPa)</span>
                 <input type="text" inputmode="decimal" data-champ="f_ywd" />
               </label>
-              <label><span>&alpha; (degrés) avec le plan de la dalle</span>
+              <label><span data-aide="alpha">&alpha; (degrés) avec le plan de la dalle</span>
                 <input type="text" inputmode="decimal" data-champ="alpha" />
               </label>
             </div>
@@ -148,15 +148,15 @@
 
           <fieldset>
             <legend>Coefficients</legend>
-            <label><span>Annexe nationale</span><select data-champ="annexe" data-role="annexe"></select></label>
+            <label><span data-aide="annexe">Annexe nationale</span><select data-champ="annexe" data-role="annexe"></select></label>
             <p class="alerte" data-role="bandeau-annexe" hidden></p>
-            <label><span>&gamma;<sub>c</sub> (-)</span>
+            <label><span data-aide="gamma_c">&gamma;<sub>c</sub> (-)</span>
               <input type="text" inputmode="decimal" data-champ="gamma_c" />
             </label>
-            <label><span>&alpha;<sub>cc</sub> (-)</span>
+            <label><span data-aide="alpha_cc">&alpha;<sub>cc</sub> (-)</span>
               <input type="text" inputmode="decimal" data-champ="alpha_cc" />
             </label>
-            <label><span>k de v<sub>Rd,max</sub> = k &nu; f<sub>cd</sub> (-)</span>
+            <label><span data-aide="k_vRd_max">k de v<sub>Rd,max</sub> = k &nu; f<sub>cd</sub> (-)</span>
               <input type="text" inputmode="decimal" data-champ="k_vRd_max" />
             </label>
           </fieldset>

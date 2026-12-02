@@ -37,6 +37,8 @@ import { noteDuCalcul } from './note';
 import { ouvrirOuTelecharger, telecharger } from './storage';
 import { textes } from './textes';
 import './style.css';
+import { brancherAides, brancherColonnes, langueCourante } from 'aedificium-ui';
+import { aide } from './aides';
 
 definirLangue(langueDuDocument(document));
 
@@ -50,6 +52,10 @@ function exige<T extends Element>(selecteur: string): T {
 }
 
 const formulaire = exige<HTMLFormElement>('#formulaire');
+
+// Infobulles d'aide des champs (aedificium-ui) : survol du libelle, focus au clavier, toucher.
+// Delegation sur la racine : les listes regenerees gardent leur aide.
+brancherAides(formulaire, aide);
 const corpsPositions = exige<HTMLElement>('[data-role="positions-corps"]');
 const corpsSchema = exige<HTMLElement>('[data-role="schema-corps"]');
 const corpsResultat = exige<HTMLElement>('[data-role="resultat-corps"]');
@@ -357,6 +363,25 @@ barre = brancherFeuilles({
 });
 
 rafraichir();
+
+/**
+ * Colonnes redimensionnables (aedificium-ui) : la saisie et les resultats se partagent la largeur au
+ * gre de l'utilisateur, largeurs gardees dans ce navigateur, double-clic pour revenir
+ * aux largeurs par defaut. Seulement au-dessus de 60rem ; en dessous, la feuille de
+ * style empile les colonnes et rien n'est applique.
+ */
+const grille = document.querySelector('main');
+if (grille instanceof HTMLElement) {
+  brancherColonnes(grille, {
+    cle: 'poinconnement',
+    minimums: [320, 400],
+    actifSi: '(min-width: 60.01rem)',
+    libelle:
+      langueCourante() === 'en'
+        ? 'Drag to resize the columns; double-click: default widths'
+        : 'Tirer pour redimensionner les colonnes ; double-clic : largeurs par défaut',
+  });
+}
 
 // Hors navigateur (tests), pas de service worker.
 if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
