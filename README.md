@@ -78,6 +78,21 @@ Deux points qui se confondent facilement, et que les tests fixent :
 - **`ρ_l = √(ρ_ly · ρ_lz)`** est la moyenne **géométrique** des deux directions,
   et non l'arithmétique.
 
+## Semelles de poteau (moteur, v0.4.0)
+
+`poinconnementSemelle` vérifie une semelle de poteau selon le §6.4.4(2). Elle sert à l'outil Fondations superficielles et n'a pas d'interface ici.
+
+Elle balaie les périmètres de contrôle situés à `a ≤ 2d` du nu, et à l'intérieur de la semelle. Sur chacun :
+- elle déduit la réaction nette du sol contenue dans le périmètre (6.48) ;
+- elle prend la résistance `v_Rd,c · 2d/a` (6.50) ;
+- elle ajoute le terme de moment de (6.51), sommé sur les deux directions, avec `k` du tableau 6.1.
+
+La bielle au nu est vérifiée selon le §6.4.5(3).
+
+Deux hypothèses sont à valider :
+- la déduction utilise la pression moyenne `V_Ed/(B·L)`, ce qui est exact seulement si la semelle est entièrement comprimée ;
+- (6.51) est écrite pour une seule excentricité, et la somme des deux directions est une extension.
+
 ## Limites assumées
 
 - **Dalles pleines** d'épaisseur constante : ni chapiteaux, ni dalles allégées,
