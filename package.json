@@ -1,6 +1,6 @@
 {
   "name": "poinconnement",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -12,7 +12,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "beton-ec2": "github:henri421/beton-ec2#v0.5.0"
+    "beton-ec2": "github:henri421/beton-ec2#v0.9.0"
   },
   "devDependencies": {
     "@types/jsdom": "^30.0.0",

@@ -44,3 +44,12 @@ export {
 } from './punching/verify-punching';
 
 export { classeurPoinconnement } from './formules';
+
+export {
+  coefficientKTableau61,
+  moduleW,
+  poinconnementSemelle,
+  type DonneesPoinconnementSemelle,
+  type PerimetreSemelle,
+  type ResultatPoinconnementSemelle,
+} from './punching/footing';
